@@ -12,3 +12,4 @@
 
 ### Feature Run Playbooks
 - Albums Feature: [e2e/playbooks/ALBUMS_FEATURE.md](e2e/playbooks/ALBUMS_FEATURE.md)
+- Edit Profile Feature: [e2e/playbooks/EDIT_PROFILE_FEATURE.md](e2e/playbooks/EDIT_PROFILE_FEATURE.md)
