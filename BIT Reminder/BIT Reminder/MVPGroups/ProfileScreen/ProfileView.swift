@@ -54,7 +54,8 @@ struct ProfileView: View {
                     isFormNotValid: $profileViewModel.isFormNotValid,
                     fieldContentType: .nameInvalid,
                     isInputValid: $profileViewModel.profileValidation,
-                    isEditMode: isEditindModeOn
+                    isEditMode: isEditindModeOn,
+                    accessibilityIdPrefix: "profile_name"
                 )
                 .foregroundStyle(.white)
                 .disabled(disableTextField)
@@ -67,7 +68,8 @@ struct ProfileView: View {
                     isFormNotValid: $profileViewModel.isFormNotValid,
                     fieldContentType: .emailInvalid,
                     isInputValid: $profileViewModel.profileValidation,
-                    isEditMode: isEditindModeOn
+                    isEditMode: isEditindModeOn,
+                    accessibilityIdPrefix: "profile_email"
                 )
                 .foregroundStyle(.white)
                 .disabled(true)
@@ -86,6 +88,7 @@ struct ProfileView: View {
                     .background(Color(Asset.textfieldBlueColor.color))
                     .foregroundColor(Color.white)
                     .clipShape(Capsule())
+                    .accessibilityIdentifier("profile_change_password_button")
 
                     Button(L10n.labelDeleteAccount) {
                         activeAlert = .deleteConfirmation
@@ -95,6 +98,7 @@ struct ProfileView: View {
                     .background(Color(Asset.textfieldBlueColor.color))
                     .foregroundColor(Color.red)
                     .clipShape(Capsule())
+                    .accessibilityIdentifier("profile_delete_account_button")
 
                     VStack {
                         if isEditindModeOn {
@@ -108,6 +112,7 @@ struct ProfileView: View {
                             .background(Color(Asset.darkOrange.color))
                             .foregroundStyle(isUpdateButtonDisabled ? Color(Asset.disabledDarkGrayColor.color) : .white)
                             .clipShape(Capsule())
+                            .accessibilityIdentifier("profile_update_button")
 
                             if isLoading {
                                 ProgressView()
@@ -130,6 +135,9 @@ struct ProfileView: View {
             .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
             .background(Color(Asset.backgroundBlueColor.color))
         }
+        // .contain keeps the children reachable with their own identifiers.
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("profile_screen_container")
         .background(Color(Asset.backgroundBlueColor.color))
         .navigationTitle(isEditindModeOn ? L10n.titleLabelEditProfile : L10n.titleLabelProfile)
         .navigationBarTitleDisplayMode(.inline)
@@ -143,6 +151,7 @@ struct ProfileView: View {
                     Image(systemName: "arrow.left")
                         .foregroundStyle(.white)
                 }
+                .accessibilityIdentifier("profile_back_button")
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -152,6 +161,7 @@ struct ProfileView: View {
                     Text(isEditindModeOn ? L10n.labelTitleDone : L10n.labelTitleEdit)
                         .foregroundStyle(isEditindModeOn ? .red : .white)
                 }
+                .accessibilityIdentifier("profile_edit_button")
             }
         }
         .onAppear {
@@ -231,6 +241,7 @@ struct ProfileView: View {
             .clipShape(Circle())
             .shadow(radius: 10)
             .frame(width: 130, height: 130)
+            .accessibilityIdentifier("profile_avatar_image")
             .frame(maxWidth: .infinity, alignment: .center)
 
             Spacer().frame(height: 10)
@@ -243,6 +254,7 @@ struct ProfileView: View {
                         .foregroundColor(.white)
                         .clipShape(Circle())
                 }
+                .accessibilityIdentifier("profile_avatar_picker_button")
             }
         }
         .background(Color(Asset.backgroundBlueColor.color))
